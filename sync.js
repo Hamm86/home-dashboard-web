@@ -1,8 +1,8 @@
-/* Home Dashboard – Gmail-Sync (Client) v1.2
+/* Home Dashboard – Gmail-Sync (Client) v1.2.1
    Holt das JSON des Apps-Script-Endpunkts, cached es lokal und rendert
    „Tägliche Ausgaben“ (aktueller Monat + Vormonat) nach Kategorie → Händler → Buchung. */
 const HDSync = (() => {
-  const CFG = 'hd_sync_cfg_v1', DATA = 'hd_sync_data_v1', MAX_AGE = 60 * 60 * 1000, TIMEOUT = 15000;
+  const CFG = 'hd_sync_cfg_v1', DATA = 'hd_sync_data_v1', MAX_AGE = 60 * 60 * 1000, TIMEOUT = 25000, TIMEOUT_SYNC = 120000;
   const CAT_ICON = { 'Lebensmittel': '🛒', 'Online-Shopping': '📦', 'KI / Software': '💻', 'Tanken': '⛽', 'Gastro': '🍕', 'Abos': '🔁', 'Sonstiges': '•' };
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -25,7 +25,7 @@ const HDSync = (() => {
     if (!force && data && Date.now() - new Date(data.generated).getTime() < MAX_AGE) return;
     if (inflight) return inflight;
     state = 'loading'; rerender();
-    const ac = new AbortController(), to = setTimeout(() => ac.abort(), TIMEOUT);
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), force ? TIMEOUT_SYNC : TIMEOUT);
     inflight = fetch(cfg.url + (cfg.url.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(cfg.key) + (force ? '&refresh=1' : ''), { signal: ac.signal, redirect: 'follow' })
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(j => { if (j.error) throw new Error(j.error === 'unauthorized' ? 'Schlüssel falsch' : j.error); data = j; put(DATA, j); state = 'ok'; err = ''; apply(); })
