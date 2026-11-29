@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Dashboard v1.0 Web – Musterstraße 1, 12345 Musterstadt</title>
+  <style>
+    :root {
+      --horizon-bg: #F5F6F7;
+      --horizon-surface: #FFFFFF;
+      --horizon-subtle: #F8F9FA;
+      --horizon-text: #1D2D3E;
+      --horizon-muted: #5A6B7C;
+      --horizon-border: #D9E0E6;
+      --horizon-brand: #0070F2;
+      --horizon-brand-hover: #005AC2;
+      --horizon-brand-soft: #EBF3FE;
+      --horizon-ok-bg: #EBF8F0;
+      --horizon-ok-fg: #1E6B3A;
+      --horizon-warn-bg: #FEF6E6;
+      --horizon-warn-fg: #8A5300;
+      --horizon-err-bg: #FDECEC;
+      --horizon-err-fg: #A61B1B;
+      --horizon-info-bg: #EBF3FE;
+      --horizon-info-fg: #005AC2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "72", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--horizon-bg);
+      color: var(--horizon-text);
+      padding: 16px;
+      line-height: 1.45;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fiori-shell {
+      background: var(--horizon-surface);
+      border: 1px solid var(--horizon-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(29, 45, 62, 0.05);
+    }
+
+    .shell-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shell-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--horizon-brand);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .shell-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--horizon-text);
+      margin: 0;
+    }
+
+    .shell-sub {
+      font-size: 12px;
+      color: var(--horizon-muted);
+      margin-top: 2px;
+    }
+
+    .shell-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fiori-tabbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--horizon-surface);
+      border: 1px solid var(--horizon-border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+    }
+
+    .fiori-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--horizon-muted);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .fiori-tab:hover {
+      background: var(--horizon-subtle);
+      color: var(--horizon-text);
+    }
+
+    .fiori-tab.active {
+      background: var(--horizon-brand-soft);
+      color: var(--horizon-brand);
+      border-color: #B8D4FA;
+    }
+
+    .fiori-btn {
+      background: var(--horizon-brand);
+      color: #FFFFFF;
+      border: 1px solid var(--horizon-brand);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .fiori-btn:hover:not(:disabled) {
+      background: var(--horizon-brand-hover);
+    }
+
+    .fiori-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .fiori-btn.ghost {
+      background: var(--horizon-surface);
+      color: var(--horizon-text);
+      border-color: var(--horizon-border);
+    }
+
+    .fiori-btn.ghost:hover {
+      background: var(--horizon-subtle);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #B8C4D0;
+      background: var(--horizon-surface);
+      color: var(--horizon-text);
+      font-size: 13px;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--horizon-brand);
+      outline-offset: -1px;
+      border-color: var(--horizon-brand);
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--horizon-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 10px 0;
+      gap: 8px;
+    }
+
+    .section-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--horizon-text);
+      margin: 0;
+    }
+
+    .section-meta {
+      font-size: 12px;
+      color: var(--horizon-muted);
+    }
+
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 12px;
+    }
+
+    .fiori-tile {
+      background: var(--horizon-surface);
+      border: 1px solid var(--horizon-border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(29, 45, 62, 0.04);
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .fiori-tile:hover {
+      border-color: var(--horizon-brand);
+      box-shadow: 0 4px 12px rgba(0, 112, 242, 0.08);
+    }
+
+    .tile-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .tile-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--horizon-text);
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .pill-ok { background: var(--horizon-ok-bg); color: var(--horizon-ok-fg); border-color: #B7E4C7; }
+    .pill-info { background: var(--horizon-info-bg); color: var(--horizon-info-fg); border-color: #B8D4FA; }
+    .pill-warn { background: var(--horizon-warn-bg); color: var(--horizon-warn-fg); border-color: #F7D488; }
+    .pill-err { background: var(--horizon-err-bg); color: var(--horizon-err-fg); border-color: #F5B5B5; }
+
+    .tile-kpi {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--horizon-text);
+      margin: 10px 0 4px 0;
+    }
+
+    .tile-sub {
+      font-size: 12px;
+      color: var(--horizon-muted);
+      margin-bottom: 10px;
+    }
+
+    .tile-kv {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      padding: 6px 0;
+      border-top: 1px solid #EEF2F6;
+    }
+
+    .tile-kv span {
+      color: var(--horizon-muted);
+    }
+
+    .tile-kv strong {
+      color: var(--horizon-text);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .fiori-panel {
+      background: var(--horizon-surface);
+      border: 1px solid var(--horizon-border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(29, 45, 62, 0.04);
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .kpi-card {
+      background: var(--horizon-subtle);
+      border: 1px solid var(--horizon-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .kpi-card .lbl {
+      font-size: 11px;
+      color: var(--horizon-muted);
+      font-weight: 600;
+    }
+
+    .kpi-card .val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--horizon-text);
+      margin-top: 3px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .sub-box {
+      background: var(--horizon-subtle);
+      border: 1px solid var(--horizon-border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--horizon-surface);
+      border: 1px solid var(--horizon-border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid #EEF2F6;
+    }
+
+    th {
+      background: var(--horizon-subtle);
+      color: var(--horizon-muted);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 45, 62, 0.45);
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 1000;
+      padding: 12px;
+    }
+
+    .dialog-backdrop.open {
+      display: flex;
+    }
+
+    .dialog-sheet {
+      background: var(--horizon-surface);
+      border: 1px solid var(--horizon-border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 740px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 16px 40px rgba(29, 45, 62, 0.22);
+    }
+
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--horizon-border);
+    }
+
+    .attr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .attr-box {
+      background: var(--horizon-subtle);
+      border: 1px solid var(--horizon-border);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    .attr-box .k {
+      font-size: 11px;
+      color: var(--horizon-muted);
+    }
+
+    .attr-box .v {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--horizon-text);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .log-entry {
+      font-size: 11px;
+      color: var(--horizon-muted);
+      padding: 5px 0;
+      border-top: 1px solid var(--horizon-border);
+    }
+  </style>
+</head>
+<body>
+  <header class="fiori-shell">
+    <div class="shell-left">
+      <div class="shell-logo">SAP</div>
+      <div>
+        <h1 class="shell-title">Home Dashboard · Musterstraße 1, 12345 Musterstadt</h1>
+        <div class="shell-sub" id="statusLine">v1.0 Web · gasleser Lokal-API: http://192.168.0.10/v1/data · Kachel antippen für Details, Zeitstempel, Login &amp; Rechnungen</div>
+      </div>
+    </div>
+    <div class="shell-actions">
+      <input id="apiUrl" type="text" value="http://192.168.0.10/v1/data" style="width:215px;" />
+      <button class="fiori-btn" id="btnFetch" onclick="fetchGas()">Jetzt abrufen</button>
+    </div>
+  </header>
+
+  <nav class="fiori-tabbar" id="cats">
+    <button class="fiori-tab active" onclick="setCat('alle', this)">Alle</button>
+    <button class="fiori-tab" onclick="setCat('energie', this)">Energie &amp; Zähler</button>
+    <button class="fiori-tab" onclick="setCat('gemeinde', this)">Gemeinde Musterstadt</button>
+    <button class="fiori-tab" onclick="setCat('abos', this)">Abos &amp; Internet</button>
+  </nav>
+
+  <div class="section-bar">
+    <h2 class="section-heading">Übersichtskacheln</h2>
+    <span class="section-meta" id="tileCount"></span>
+  </div>
+  <section class="tile-grid" id="grid"></section>
+
+  <div class="section-bar">
+    <h2 class="section-heading">Verbrauch &amp; Jahresverlauf (Gas, Strom, Wasser)</h2>
+    <span class="section-meta">Automatisch &amp; Manuell · Jan–Dez</span>
+  </div>
+  <section class="fiori-panel" id="meterSection">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="fiori-tab active" id="m-gas" onclick="pickMeter('gas')">Gas (m³ / kWh)</button>
+        <button class="fiori-tab" id="m-strom" onclick="pickMeter('strom')">Strom (kWh)</button>
+        <button class="fiori-tab" id="m-wasser" onclick="pickMeter('wasser')">Wasser (m³)</button>
+      </div>
+      <span class="section-meta" id="meterContextLabel">gasleser Zähler 00000000 · GAS_0000000000</span>
+    </div>
+
+    <div class="kpi-row tabular" id="meterKpiStrip"></div>
+
+    <div class="sub-box">
+      <strong style="font-size:12px;">Tarif- &amp; Umrechnungsparameter</strong>
+      <div class="form-grid">
+        <div><label>Brennwert Hs (kWh/m³)</label><input id="pBw" type="number" step="0.01" value="10.55" onchange="saveCalc()" /></div>
+        <div><label>Zustandszahl z</label><input id="pZz" type="number" step="0.001" value="0.970" onchange="saveCalc()" /></div>
+        <div><label>Arbeitspreis (ct/kWh od. €/m³)</label><input id="pPrice" type="number" step="0.01" value="10.50" onchange="saveCalc()" /></div>
+        <div><label>Grundpreis (€/Mon.)</label><input id="pBase" type="number" step="0.01" value="15.00" onchange="saveCalc()" /></div>
+      </div>
+    </div>
+
+    <div class="sub-box">
+      <strong style="font-size:12px;">Zählerstand / Verbrauch erfassen (mit Zeitstempel)</strong>
+      <div class="form-grid">
+        <div>
+          <label>Monat</label>
+          <select id="inMonth">
+            <option value="1">Januar</option><option value="2">Februar</option><option value="3">März</option>
+            <option value="4">April</option><option value="5">Mai</option><option value="6">Juni</option>
+            <option value="7">Juli</option><option value="8">August</option><option value="9">September</option>
+            <option value="10">Oktober</option><option value="11" selected>November</option><option value="12">Dezember</option>
+          </select>
+        </div>
+        <div><label>Zählerstand (absolut)</label><input id="inRead" type="number" step="0.01" placeholder="z.B. 15364.38" /></div>
+        <div><label>Monatsverbrauch</label><input id="inCons" type="number" step="0.01" placeholder="z.B. 154.38" /></div>
+        <div><label>Quelle / Notiz</label><input id="inSrc" type="text" value="Manuell" /></div>
+        <div style="display:flex;align-items:flex-end;"><button class="fiori-btn" style="width:100%;" onclick="saveMeter()">Speichern</button></div>
+      </div>
+    </div>
+
+    <div class="sub-box" id="chartBox"></div>
+  </section>
+
+  <div class="section-bar">
+    <h2 class="section-heading">Amazon.de Bestellungen (Beispiel)</h2>
+    <span class="section-meta tabular">Gesamt: 0,00 €</span>
+  </div>
+  <table class="tabular">
+    <thead>
+      <tr>
+        <th>Datum</th>
+        <th>Bestellnummer</th>
+        <th>Artikel</th>
+        <th>Summe</th>
+      </tr>
+    </thead>
+    <tbody id="amazonBody"></tbody>
+  </table>
+
+  <div class="dialog-backdrop" id="modalBg" onclick="if(event.target===this)closeModal()">
+    <div class="dialog-sheet">
+      <div class="dialog-head">
+        <div>
+          <strong id="modTitle" style="font-size:17px;"></strong>
+          <div id="modSub" class="shell-sub"></div>
+        </div>
+        <button class="fiori-btn ghost" onclick="closeModal()">Schließen</button>
+      </div>
+
+      <div class="attr-grid tabular" id="modGrid"></div>
+
+      <div class="sub-box">
+        <strong style="font-size:12px;">Werte &amp; Konditionen bearbeiten (Zeitstempel-Protokoll)</strong>
+        <div class="form-grid" id="editFieldsContainer"></div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="fiori-btn" onclick="saveCardEdits()">Werte speichern</button>
+          <button class="fiori-btn ghost" id="jumpMeterBtn" style="display:none;" onclick="jumpToMeterFromModal()">Jahresverlauf öffnen</button>
+        </div>
+      </div>
+
+      <div class="sub-box">
+        <strong style="font-size:12px;">Online-Zugang / Login-Daten</strong>
+        <div class="form-grid">
+          <div><label>Portal-URL</label><input id="edUrl" type="text" /></div>
+          <div><label>Benutzer / E-Mail</label><input id="edUser" type="text" /></div>
+          <div><label>Passwort / PIN</label><input id="edPass" type="text" /></div>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="fiori-btn" onclick="saveModal()">Login speichern</button>
+          <a id="edLink" href="#" target="_blank" class="fiori-btn ghost" style="text-decoration:none;">Portal öffnen</a>
+        </div>
+      </div>
+
+      <div class="sub-box">
+        <strong style="font-size:12px;">Rechnungen &amp; Belege</strong>
+        <div id="modInv" style="margin:6px 0;"></div>
+        <div class="form-grid">
+          <div><label>Beleg / Datum</label><input id="invName" type="text" placeholder="Rechnung 06.11.2026" /></div>
+          <div><label>Betrag</label><input id="invVal" type="text" placeholder="44,30 € Gutschrift" /></div>
+          <div style="display:flex;align-items:flex-end;"><button class="fiori-btn ghost" style="width:100%;" onclick="addInv()">Beleg hinzufügen</button></div>
+        </div>
+      </div>
+
+      <div class="sub-box">
+        <strong style="font-size:12px;">Änderungsprotokoll (mit Zeitstempel)</strong>
+        <div id="modHistory" style="margin-top:6px;max-height:150px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEY = "hd_web_fiori_clean_v1";
+    let cat = "alle", mType = "gas", curId = null, lastCall = 0;
+
+    function nowStamp() {
+      return new Date().toLocaleString("de-DE", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+    }
+
+    const init = {
+      calc: {
+        gas: { bw: 10.55, zz: 0.970, price: 10.50, base: 15.00 },
+        strom: { bw: 1, zz: 1, price: 27.58, base: 17.75 },
+        wasser: { bw: 1, zz: 1, price: 4.50, base: 12.00 }
+      },
+      gas: {
+        device_id: "GAS_0000000000",
+        meter: "00000000",
+        total_consumption: 15364.38,
+        current_flow_rate: 0.05,
+        count: 128,
+        signal_strength: "100 %",
+        rssi: "-43",
+        timestamp: "1795965710"
+      },
+      meters: {
+        gas: [
+          { month: 1, reading: 14120.0, cons: 285.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 2, reading: 14380.0, cons: 260.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 3, reading: 14590.0, cons: 210.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 4, reading: 14740.0, cons: 150.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 5, reading: 14830.0, cons: 90.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 6, reading: 14885.0, cons: 55.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 7, reading: 14925.0, cons: 40.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 8, reading: 14970.0, cons: 45.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 9, reading: 15050.0, cons: 80.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 10, reading: 15210.0, cons: 160.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 11, reading: 15364.38, cons: 154.38, src: "gasleser API", updatedAt: "Initial" },
+          { month: 12, reading: null, cons: 0, src: "Offen", updatedAt: "Initial" }
+        ],
+        strom: [
+          { month: 1, reading: 10200, cons: 410, src: "Manuell", updatedAt: "Initial" },
+          { month: 2, reading: 10580, cons: 380, src: "Manuell", updatedAt: "Initial" },
+          { month: 3, reading: 10940, cons: 360, src: "Manuell", updatedAt: "Initial" },
+          { month: 4, reading: 11260, cons: 320, src: "Manuell", updatedAt: "Initial" },
+          { month: 5, reading: 11560, cons: 300, src: "Manuell", updatedAt: "Initial" },
+          { month: 6, reading: 11850, cons: 290, src: "Manuell", updatedAt: "Initial" },
+          { month: 7, reading: 12160, cons: 310, src: "Manuell", updatedAt: "Initial" },
+          { month: 8, reading: 12490, cons: 330, src: "Manuell", updatedAt: "Initial" },
+          { month: 9, reading: 12840, cons: 350, src: "Manuell", updatedAt: "Initial" },
+          { month: 10, reading: 13230, cons: 390, src: "Manuell", updatedAt: "Initial" },
+          { month: 11, reading: 13650, cons: 420, src: "Manuell", updatedAt: "Initial" },
+          { month: 12, reading: null, cons: 0, src: "Offen", updatedAt: "Initial" }
+        ],
+        wasser: [
+          { month: 1, reading: 810, cons: 12.5, src: "Manuell", updatedAt: "Initial" },
+          { month: 2, reading: 822, cons: 12.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 3, reading: 835, cons: 13.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 4, reading: 849, cons: 14.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 5, reading: 865, cons: 16.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 6, reading: 883, cons: 18.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 7, reading: 902, cons: 19.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 8, reading: 920, cons: 18.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 9, reading: 935, cons: 15.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 10, reading: 948, cons: 13.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 11, reading: 960, cons: 12.0, src: "Manuell", updatedAt: "Initial" },
+          { month: 12, reading: null, cons: 0, src: "Offen", updatedAt: "Initial" }
+        ]
+      },
+      cards: [
+        {
+          id: "gas",
+          cat: "energie",
+          pillClass: "pill-ok",
+          isGasSensor: true,
+          meterTab: "gas",
+          title: "gasleser Musterstadt (Gaszähler)",
+          badge: "Live · Lokal",
+          kpi: "15364.38 m³",
+          sub: "GAS_0000000000 · Zähler 00000000",
+          flow: "0.05 m³/h",
+          signal: "100 % (RSSI -43)",
+          pulseCount: "128 Impulse",
+          endpointLabel: "http://192.168.0.10/v1/data",
+          url: "http://192.168.0.10",
+          user: "Lokal im Heimnetz (192.168.0.10)",
+          pass: "",
+          inv: [{ n: "Lokaler Endpunkt /v1/data", v: "Signal 100 % (RSSI -43)" }],
+          history: ["Initialer gasleser-Stand erfasst"]
+        },
+        {
+          id: "strom-zaehler",
+          cat: "energie",
+          pillClass: "pill-info",
+          meterTab: "strom",
+          title: "Stromzähler (Verbrauch & Verlauf)",
+          badge: "Strom · kWh",
+          kpi: "13650 kWh",
+          sub: "Zähler 1XXX0000000000 · Nov: 420 kWh",
+          cost: "Abschlag laut Vertrag",
+          base: "17,75 €/Mon. (grüüün alt)",
+          price: "27,58 ct/kWh (grüüün alt)",
+          term: "Naturwerke ab 02.12.2026",
+          cancel: "grüüün bis 31.10.2026",
+          url: "https://kundenportal.naturwerke.de",
+          user: "name@example.com",
+          pass: "",
+          inv: [{ n: "Zählerstand November 2026", v: "13650 kWh (420 kWh/Mon.)" }],
+          history: ["Stromzähler-Kachel angelegt"]
+        },
+        {
+          id: "wasser-zaehler",
+          cat: "energie",
+          pillClass: "pill-info",
+          meterTab: "wasser",
+          title: "Wasserzähler (Verbrauch & Verlauf)",
+          badge: "Wasser · m³",
+          kpi: "960 m³",
+          sub: "Musterstraße 1, 12345 Musterstadt · Nov: 12 m³",
+          cost: "Laufend / Quartal",
+          base: "Grundgebühr Wasser/Entwässerung",
+          price: "m³-Tarif / Gemeinde Musterstadt",
+          term: "Laufend aktiv",
+          cancel: "Kommunal / Versorger",
+          url: "https://www.example.org",
+          user: "",
+          pass: "",
+          inv: [{ n: "Zählerstand November 2026", v: "960 m³ (12 m³/Mon.)" }],
+          history: ["Wasserzähler-Kachel angelegt"]
+        },
+        {
+          id: "nw",
+          cat: "energie",
+          pillClass: "pill-info",
+          title: "Naturwerke GmbH (Ökostrom)",
+          badge: "Ab 02.12.2026",
+          kpi: "Konto 000000000000",
+          sub: "Zähler 1XXX0000000000",
+          cost: "Laut Portal",
+          base: "Abschlag im Portal",
+          price: "Tarif ab 02.12.2026",
+          term: "Ab 02.12.2026",
+          cancel: "Vertragsgemäß",
+          url: "https://kundenportal.naturwerke.de",
+          user: "name@example.com",
+          pass: "",
+          inv: [{ n: "Lieferauftrag Musterstraße 1", v: "Ab 02.12.2026" }],
+          history: []
+        },
+        {
+          id: "eins",
+          cat: "energie",
+          pillClass: "pill-warn",
+          title: "eins energie in sachsen (Erdgas)",
+          badge: "Preisänderung 01.01.27",
+          kpi: "44,30 € Gutschrift",
+          sub: "Konto 00000000 · Zähler 00000000",
+          cost: "Abrechnung 06.11.2026",
+          base: "Preisinfo 26.11.2026",
+          price: "Änderung ab 01.01.2027",
+          term: "Laufend",
+          cancel: "01.01.2027",
+          url: "https://onlineservice.eins.de",
+          user: "00000000",
+          pass: "",
+          inv: [{ n: "Abrechnung 06.11.2026", v: "44,30 € Gutschrift" }, { n: "Preisinfo 26.11.2026", v: "Ab 01.01.2027" }],
+          history: []
+        },
+        {
+          id: "gruen",
+          cat: "energie",
+          pillClass: "pill-err",
+          title: "grüüün (Münch Energie)",
+          badge: "Beendet 31.10.2026",
+          kpi: "151,00 €/Mon. (alt)",
+          sub: "Vertrag M00000000000 · Kd.-Nr. 00000000000",
+          cost: "Beendet 31.10.2026",
+          base: "17,75 €/Mon. Grundpreis",
+          price: "27,58 ct/kWh",
+          term: "Bis 31.10.2026",
+          cancel: "Stand bis 30.11. melden",
+          url: "https://www.grueuuin.de",
+          user: "M00000000000",
+          pass: "",
+          inv: [{ n: "Endabrechnung / Stand", v: "Frist 30.11.2026" }],
+          history: []
+        },
+        {
+          id: "gemeinde-abgaben",
+          cat: "gemeinde",
+          pillClass: "pill-info",
+          title: "Gemeinde Musterstadt",
+          badge: "Quartalsweise",
+          kpi: "1.100,53 €/Jahr",
+          sub: "270,73 €/Quartal · Musterstraße 1",
+          cost: "270,73 €/Quartal",
+          base: "Grundbesitzabgaben",
+          price: "Kommunaler Bescheid",
+          term: "Laufend",
+          cancel: "Kommunal",
+          url: "https://www.example.org",
+          user: "",
+          pass: "",
+          inv: [{ n: "Grundbesitzabgaben 2026", v: "1.100,53 €/Jahr" }],
+          history: []
+        },
+        {
+          id: "dgf",
+          cat: "abos",
+          pillClass: "pill-ok",
+          title: "Deutsche Glasfaser",
+          badge: "Aktiv",
+          kpi: "35,75 €/Mon.",
+          sub: "Glasfaser · Musterstraße 1",
+          cost: "35,75 €/Monat",
+          base: "35,75 €/Monat",
+          price: "Pauschaltarif",
+          term: "Aktiv",
+          cancel: "Vertragsgemäß",
+          url: "https://kundencenter.deutsche-glasfaser.de",
+          user: "",
+          pass: "",
+          inv: [{ n: "Monatsrechnung", v: "35,75 €" }],
+          history: []
+        },
+        {
+          id: "yt",
+          cat: "abos",
+          pillClass: "pill-ok",
+          title: "YouTube Premium",
+          badge: "Aktiv",
+          kpi: "14,99 €/Mon.",
+          sub: "Monatsabo",
+          cost: "14,99 €/Monat",
+          base: "14,99 €/Monat",
+          price: "Monatsabo",
+          term: "Monatlich",
+          cancel: "Jederzeit",
+          url: "https://www.youtube.com/paid_memberships",
+          user: "name@example.com",
+          pass: "",
+          inv: [{ n: "Monatsbeitrag", v: "14,99 €" }],
+          history: []
+        },
+        {
+          id: "nf",
+          cat: "abos",
+          pillClass: "pill-warn",
+          title: "Netflix",
+          badge: "Bis 01.12.2026",
+          kpi: "Gekündigt",
+          sub: "Nutzbar bis 01.12.2026",
+          cost: "0,00 € ab 01.12.2026",
+          base: "Gekündigt",
+          price: "—",
+          term: "Bis 01.12.2026",
+          cancel: "Gekündigt",
+          url: "https://www.netflix.com/account",
+          user: "",
+          pass: "",
+          inv: [{ n: "Laufzeitende", v: "01.12.2026" }],
+          history: []
+        }
+      ],
+      amazon: [
+    { date: "01.01.2026", orderNo: "000-0000000-0000000", item: "Beispielbestellung (eigene Daten lokal eintragen)", sum: "0,00 €" }
+  ]
+    };
+
+    let st = JSON.parse(localStorage.getItem(KEY) || "null") || init;
+    function save() { localStorage.setItem(KEY, JSON.stringify(st)); }
+
+    function setCat(c, el) {
+      cat = c;
+      document.querySelectorAll("#cats .fiori-tab").forEach(x => x.classList.remove("active"));
+      el.classList.add("active");
+      renderCards();
+    }
+
+    function syncMeterCardsFromSeries() {
+      const sCard = st.cards.find(x => x.id === "strom-zaehler");
+      if (sCard && st.meters && st.meters.strom) {
+        const lastS = [...st.meters.strom].reverse().find(m => m.reading != null);
+        const novS = st.meters.strom[10] || {};
+        if (lastS) sCard.kpi = Number(lastS.reading).toFixed(0) + " kWh";
+        sCard.sub = `Zähler 1XXX0000000000 · Nov: ${Number(novS.cons || 0)} kWh`;
+      }
+      const wCard = st.cards.find(x => x.id === "wasser-zaehler");
+      if (wCard && st.meters && st.meters.wasser) {
+        const lastW = [...st.meters.wasser].reverse().find(m => m.reading != null);
+        const novW = st.meters.wasser[10] || {};
+        if (lastW) wCard.kpi = Number(lastW.reading).toFixed(1) + " m³";
+        wCard.sub = `Musterstraße 1, Musterstadt · Nov: ${Number(novW.cons || 0)} m³`;
+      }
+    }
+
+    function renderCards() {
+      syncMeterCardsFromSeries();
+      const gCard = st.cards.find(x => x.id === "gas");
+      if (gCard) {
+        gCard.kpi = Number(st.gas.total_consumption).toFixed(2) + " m³";
+        gCard.flow = String(st.gas.current_flow_rate ?? "0.05") + " m³/h";
+        gCard.signal = `${st.gas.signal_strength || "100 %"} (RSSI ${st.gas.rssi || "-43"})`;
+        gCard.pulseCount = `${st.gas.count ?? 128} Impulse`;
+      }
+
+      const list = cat === "alle" ? st.cards : st.cards.filter(x => x.cat === cat);
+      document.getElementById("tileCount").textContent = `${list.length} Kacheln`;
+
+      document.getElementById("grid").innerHTML = list.map(c => {
+        if (c.isGasSensor) {
+          return `
+            <div class="fiori-tile" onclick="openMod('${c.id}')">
+              <div class="tile-head">
+                <div class="tile-title">${c.title}</div>
+                <span class="status-pill ${c.pillClass}">${c.badge}</span>
+              </div>
+              <div class="tile-kpi tabular">${c.kpi}</div>
+              <div class="tile-sub">${c.sub}</div>
+              <div class="tile-kv"><span>Durchfluss</span><strong class="tabular">${c.flow}</strong></div>
+              <div class="tile-kv"><span>Signal / RSSI</span><strong class="tabular">${c.signal}</strong></div>
+              <div class="tile-kv"><span>Impulse</span><strong class="tabular">${c.pulseCount}</strong></div>
+              <div class="tile-kv"><span>Lokal-API</span><strong>${c.endpointLabel}</strong></div>
+            </div>`;
+        }
+        return `
+          <div class="fiori-tile" onclick="openMod('${c.id}')">
+            <div class="tile-head">
+              <div class="tile-title">${c.title}</div>
+              <span class="status-pill ${c.pillClass}">${c.badge}</span>
+            </div>
+            <div class="tile-kpi tabular">${c.kpi}</div>
+            <div class="tile-sub">${c.sub}</div>
+            <div class="tile-kv"><span>Laufend</span><strong class="tabular">${c.cost}</strong></div>
+            <div class="tile-kv"><span>Grundpreis</span><strong class="tabular">${c.base}</strong></div>
+            <div class="tile-kv"><span>Tarif / Status</span><strong class="tabular">${c.price}</strong></div>
+            <div class="tile-kv"><span>Kündigung / Frist</span><strong>${c.cancel}</strong></div>
+          </div>`;
+      }).join("");
+    }
+
+    function getDetailPairs(c) {
+      if (c.isGasSensor) {
+        return [
+          ["Zählerstand", c.kpi],
+          ["Durchfluss", c.flow],
+          ["Signal / RSSI", c.signal],
+          ["Impulse", c.pulseCount],
+          ["Gerät / Zähler", c.sub],
+          ["Endpunkt", c.endpointLabel]
+        ];
+      }
+      return [
+        ["Wert", c.kpi],
+        ["Laufend", c.cost],
+        ["Grundpreis", c.base],
+        ["Preis / Detail", c.price],
+        ["Laufzeit", c.term],
+        ["Kündigung", c.cancel]
+      ];
+    }
+
+    function getEditableFields(c) {
+      if (c.isGasSensor) {
+        return [
+          { key: "kpi", label: "Zählerstand (m³)", val: c.kpi },
+          { key: "flow", label: "Durchfluss", val: c.flow },
+          { key: "signal", label: "Signal / RSSI", val: c.signal },
+          { key: "pulseCount", label: "Impulse", val: c.pulseCount }
+        ];
+      }
+      return [
+        { key: "kpi", label: "Wert / Stand", val: c.kpi },
+        { key: "cost", label: "Laufende Kosten", val: c.cost },
+        { key: "base", label: "Grundpreis / Basis", val: c.base },
+        { key: "price", label: "Preis / Tarif / Detail", val: c.price },
+        { key: "term", label: "Laufzeit", val: c.term },
+        { key: "cancel", label: "Kündigung / Frist", val: c.cancel }
+      ];
+    }
+
+    function openMod(id) {
+      curId = id;
+      const c = st.cards.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById("modTitle").textContent = c.title;
+      document.getElementById("modSub").textContent = c.sub;
+      document.getElementById("modGrid").innerHTML = getDetailPairs(c)
+        .map(([k, v]) => `<div class="attr-box"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+
+      document.getElementById("editFieldsContainer").innerHTML = getEditableFields(c)
+        .map(f => `<div><label>${f.label}</label><input data-field="${f.key}" type="text" value="${String(f.val || "").replace(/"/g, "&quot;")}" /></div>`)
+        .join("");
+
+      document.getElementById("jumpMeterBtn").style.display = c.meterTab ? "inline-flex" : "none";
+      document.getElementById("edUrl").value = c.url || "";
+      document.getElementById("edUser").value = c.user || "";
+      document.getElementById("edPass").value = c.pass || "";
+      document.getElementById("edLink").href = c.url || "#";
+      renderInv(c);
+      renderHistory(c);
+      document.getElementById("modalBg").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBg").classList.remove("open");
+      curId = null;
+    }
+
+    function saveCardEdits() {
+      const c = st.cards.find(x => x.id === curId);
+      if (!c) return;
+      const ts = nowStamp();
+      const changes = [];
+      document.querySelectorAll("#editFieldsContainer input[data-field]").forEach(inp => {
+        const k = inp.getAttribute("data-field");
+        const nextVal = inp.value.trim();
+        if (String(c[k] || "") !== nextVal) {
+          changes.push(`${k}: "${c[k] || ""}" → "${nextVal}"`);
+          c[k] = nextVal;
+          if (c.isGasSensor && k === "kpi") {
+            const num = parseFloat(nextVal.replace(",", "."));
+            if (!isNaN(num)) st.gas.total_consumption = num;
+          }
+        }
+      });
+      c.history = c.history || [];
+      c.history.unshift(changes.length ? `${ts}: ${changes.join(" | ")}` : `${ts}: Geprüft / gespeichert`);
+      save();
+      renderCards();
+      openMod(c.id);
+    }
+
+    function jumpToMeterFromModal() {
+      const c = st.cards.find(x => x.id === curId);
+      const targetTab = c && c.meterTab ? c.meterTab : "gas";
+      closeModal();
+      pickMeter(targetTab);
+      document.getElementById("meterSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function saveModal() {
+      const c = st.cards.find(x => x.id === curId);
+      if (!c) return;
+      c.url = document.getElementById("edUrl").value.trim();
+      c.user = document.getElementById("edUser").value.trim();
+      c.pass = document.getElementById("edPass").value;
+      c.history = c.history || [];
+      c.history.unshift(`${nowStamp()}: Login/Portal aktualisiert (${c.user || "ohne Nutzer"})`);
+      document.getElementById("edLink").href = c.url || "#";
+      save();
+      renderHistory(c);
+      alert("Login-Daten mit Zeitstempel gespeichert.");
+    }
+
+    function renderInv(c) {
+      document.getElementById("modInv").innerHTML = (c.inv || [])
+        .map(i => `<div class="tile-kv"><span>${i.n}</span><strong class="tabular">${i.v}</strong></div>`).join("");
+    }
+
+    function addInv() {
+      const c = st.cards.find(x => x.id === curId);
+      const n = document.getElementById("invName").value.trim();
+      const v = document.getElementById("invVal").value.trim();
+      if (!c || !n || !v) return;
+      c.inv.unshift({ n, v });
+      c.history = c.history || [];
+      c.history.unshift(`${nowStamp()}: Beleg ergänzt – ${n}: ${v}`);
+      document.getElementById("invName").value = "";
+      document.getElementById("invVal").value = "";
+      save();
+      renderInv(c);
+      renderHistory(c);
+    }
+
+    function renderHistory(c) {
+      const hist = c.history || [];
+      document.getElementById("modHistory").innerHTML = hist.length
+        ? hist.map(h => `<div class="log-entry tabular">${h}</div>`).join("")
+        : `<div class="log-entry">Noch keine Zeitstempel-Einträge vorhanden.</div>`;
+    }
+
+    function loadCalcInputs() {
+      const c = (st.calc && st.calc[mType]) || init.calc[mType];
+      document.getElementById("pBw").value = c.bw;
+      document.getElementById("pZz").value = c.zz;
+      document.getElementById("pPrice").value = c.price;
+      document.getElementById("pBase").value = c.base;
+    }
+
+    function saveCalc() {
+      st.calc = st.calc || { ...init.calc };
+      st.calc[mType] = {
+        bw: Number(document.getElementById("pBw").value || 1),
+        zz: Number(document.getElementById("pZz").value || 1),
+        price: Number(document.getElementById("pPrice").value || 0),
+        base: Number(document.getElementById("pBase").value || 0)
+      };
+      save();
+      renderMeterView();
+    }
+
+    function pickMeter(t) {
+      mType = t;
+      ["gas", "strom", "wasser"].forEach(x => document.getElementById("m-" + x).classList.toggle("active", x === t));
+      const ctxMap = {
+        gas: `gasleser Zähler ${st.gas.meter} · ${st.gas.device_id}`,
+        strom: "Stromzähler 1XXX0000000000 · Naturwerke / grüüün",
+        wasser: "Wasserzähler · Musterstraße 1, 12345 Musterstadt"
+      };
+      document.getElementById("meterContextLabel").textContent = ctxMap[t];
+      loadCalcInputs();
+      renderMeterView();
+    }
+
+    function saveMeter() {
+      const m = Number(document.getElementById("inMonth").value) - 1;
+      const r = document.getElementById("inRead").value;
+      const c = document.getElementById("inCons").value;
+      const src = document.getElementById("inSrc").value.trim() || "Manuell";
+      const ts = nowStamp();
+      const arr = st.meters[mType];
+      const entry = arr[m];
+      if (!entry) return;
+      if (r !== "") entry.reading = Number(r);
+      if (c !== "") entry.cons = Number(c);
+      else if (r !== "" && m > 0 && arr[m - 1].reading != null) {
+        entry.cons = Math.max(0, Number((Number(r) - Number(arr[m - 1].reading)).toFixed(2)));
+      }
+      entry.src = src;
+      entry.updatedAt = ts;
+      if (mType === "gas" && r !== "") st.gas.total_consumption = Number(r);
+      save();
+      renderCards();
+      renderMeterView();
+    }
+
+    function renderMeterView() {
+      const arr = st.meters[mType] || [];
+      const sum = arr.reduce((a, b) => a + Number(b.cons || 0), 0);
+      const c = (st.calc && st.calc[mType]) || init.calc[mType];
+      const unit = mType === "strom" ? "kWh" : "m³";
+      const kwh = mType === "gas" ? sum * Number(c.bw || 10.55) * Number(c.zz || 0.97) : sum;
+      const euro = mType === "wasser"
+        ? sum * Number(c.price || 0) + Number(c.base || 0) * 12
+        : kwh * (Number(c.price || 0) / 100) + Number(c.base || 0) * 12;
+
+      const extraBox = mType === "gas"
+        ? `<div class="kpi-card"><div class="lbl">Durchfluss / RSSI</div><div class="val">${st.gas.current_flow_rate} · ${st.gas.rssi}</div></div>`
+        : `<div class="kpi-card"><div class="lbl">Zählerart</div><div class="val">${mType === "strom" ? "Strom (kWh)" : "Wasser (m³)"}</div></div>`;
+
+      document.getElementById("meterKpiStrip").innerHTML = `
+        <div class="kpi-card"><div class="lbl">Jahressumme</div><div class="val">${sum.toFixed(2)} ${unit}</div></div>
+        <div class="kpi-card"><div class="lbl">Energie / Äquivalent</div><div class="val">${kwh.toFixed(0)} kWh</div></div>
+        <div class="kpi-card"><div class="lbl">Geschätzt / Jahr</div><div class="val">${euro.toFixed(2)} €</div></div>
+        ${extraBox}
+      `;
+
+      const mNames = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+      const mx = Math.max(1, ...arr.map(d => Number(d.cons || 0)));
+      const bars = arr.map((d, i) => {
+        const v = Number(d.cons || 0);
+        const h = Math.round((v / mx) * 80);
+        const x = 18 + i * 44;
+        const y = 95 - h;
+        return `
+          <rect x="${x}" y="${y}" width="24" height="${h}" rx="3" fill="#0070F2"></rect>
+          <text x="${x + 12}" y="110" font-size="9" text-anchor="middle" fill="#5A6B7C">${mNames[i]}</text>
+          <text x="${x + 12}" y="${Math.max(10, y - 3)}" font-size="8" text-anchor="middle" fill="#1D2D3E">${v > 0 ? v : ""}</text>
+        `;
+      }).join("");
+
+      const rows = arr.map((d, i) => `
+        <tr>
+          <td><strong>${mNames[i]}</strong></td>
+          <td>${d.reading != null ? d.reading : "—"} ${unit}</td>
+          <td><strong>${Number(d.cons || 0)} ${unit}</strong></td>
+          <td>${d.src || "—"} <span class="section-meta">(${d.updatedAt || "—"})</span></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("chartBox").innerHTML = `
+        <strong style="font-size:12px;">Jahresverlauf (${unit})</strong>
+        <svg viewBox="0 0 560 120" class="tabular" style="width:100%;max-height:130px;display:block;margin-top:6px;">${bars}</svg>
+        <div style="max-height:160px;overflow-y:auto;margin-top:8px;">
+          <table class="tabular"><thead><tr><th>Monat</th><th>Stand</th><th>Verbrauch</th><th>Quelle &amp; Zeitstempel</th></tr></thead><tbody>${rows}</tbody></table>
+        </div>
+      `;
+    }
+
+    function renderAmazon() {
+      document.getElementById("amazonBody").innerHTML = (st.amazon || []).map(o => `
+        <tr><td>${o.date}</td><td>${o.orderNo}</td><td>${o.item}</td><td><strong>${o.sum}</strong></td></tr>
+      `).join("");
+    }
+
+    function updateCooldownBtn() {
+      const btn = document.getElementById("btnFetch");
+      const left = Math.ceil((10000 - (Date.now() - lastCall)) / 1000);
+      if (left > 0) {
+        btn.disabled = true;
+        btn.textContent = `Warte ${left}s`;
+      } else {
+        btn.disabled = false;
+        btn.textContent = "Jetzt abrufen";
+      }
+    }
+
+    async function fetchGas() {
+      if (Date.now() - lastCall < 10000) {
+        updateCooldownBtn();
+        return;
+      }
+      lastCall = Date.now();
+      updateCooldownBtn();
+      setTimeout(updateCooldownBtn, 10500);
+
+      const url = document.getElementById("apiUrl").value.trim();
+      const s = document.getElementById("statusLine");
+      s.textContent = "Rufe " + url + " ab...";
+      try {
+        const r = await fetch(url, { cache: "no-store" });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const d = await r.json();
+        const ts = nowStamp();
+        st.gas = {
+          ...st.gas,
+          ...d,
+          total_consumption: d.total_consumption != null ? Number(d.total_consumption) : st.gas.total_consumption,
+          current_flow_rate: d.current_flow_rate != null ? Number(d.current_flow_rate) : st.gas.current_flow_rate
+        };
+        const mIdx = new Date().getMonth();
+        if (st.meters && st.meters.gas && st.meters.gas[mIdx]) {
+          st.meters.gas[mIdx].reading = st.gas.total_consumption;
+          st.meters.gas[mIdx].src = "gasleser API";
+          st.meters.gas[mIdx].updatedAt = ts;
+        }
+        const gCard = st.cards.find(x => x.id === "gas");
+        if (gCard) {
+          gCard.history = gCard.history || [];
+          gCard.history.unshift(`${ts}: API-Abruf ${st.gas.total_consumption} m³ (Durchfluss ${st.gas.current_flow_rate}, RSSI ${st.gas.rssi})`);
+        }
+        save();
+        renderCards();
+        renderMeterView();
+        s.textContent = `Live OK (${ts}): ${st.gas.total_consumption} m³ · Durchfluss ${st.gas.current_flow_rate} · RSSI ${st.gas.rssi}`;
+      } catch (e) {
+        s.textContent = "Lokaler Abruf aktuell nicht erreichbar (" + e.message + ") – gespeicherte/manuelle Werte aktiv.";
+      }
+    }
+
+    renderCards();
+    loadCalcInputs();
+    renderMeterView();
+    renderAmazon();
+    fetchGas();
+    setInterval(fetchGas, 3600000);
+  </script>
+</body>
+</html>
