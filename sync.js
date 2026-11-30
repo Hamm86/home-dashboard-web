@@ -111,6 +111,7 @@ const HDSync = (() => {
     const key = prompt('Schlüssel (aus dem Apps-Script-Protokoll):', c.key || '');
     if (key === null) return;
     put(CFG, { url: url.trim(), key: key.trim() });
+    window.dispatchEvent(new Event('hd-sync-cfg'));
     refresh(true);
   }
 

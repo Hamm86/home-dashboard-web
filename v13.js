@@ -2,7 +2,7 @@
    "+" je Kategorie, Versicherungen, Darlehen & Kredite, Demnächst fällig, lokale Benachrichtigungen.
    Hängt sich an die globalen Funktionen aus index.html (st, cat, save, renderCards, tileHtml, renderThermo). */
 const V13 = (() => {
-  const VER = '1.3';
+  const VER = '1.3.1';
   const today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
   const iso = d => { const z = new Date(d); z.setMinutes(z.getMinutes() - z.getTimezoneOffset()); return z.toISOString().slice(0, 10); };
   const pd = s => s ? new Date(s + 'T00:00:00') : null;
@@ -525,6 +525,6 @@ ${l.map(x => `<div class="v13-dr${hot(x.d) ? ' v13-hot' : ''}" onclick="V13.deta
   return {
     detail: id => { curOpen = curOpen === id ? null : id; renderCards(); if (curOpen) setTimeout(() => document.querySelector('.v13-detail')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 30); },
     close: closeCard, restore, hist: id => { histOpen = histOpen === id ? null : id; renderCards(); },
-    form, saveForm, modal, win: d => { win = d; renderCards(); }, upload, assign, undo: doUndo, reassign, version: VER
+    form, saveForm, modal, win: d => { win = d; renderCards(); }, upload, assign, undo: doUndo, reassign, remigrate: migrate13, version: VER
   };
 })();

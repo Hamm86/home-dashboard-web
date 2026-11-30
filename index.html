@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home Dashboard v1.3 Web – Musterstraße 1, 12345 Musterstadt</title>
+  <title>Home Dashboard v1.3.1 Web</title>
   <style>
     :root {
       --horizon-bg: #F5F6F7;
@@ -446,7 +446,7 @@
     <div class="shell-left">
       <div class="shell-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></div>
       <div>
-        <h1 class="shell-title">Home Dashboard · Musterstraße 1, 12345 Musterstadt <span class="shell-ver">v1.3 Web</span></h1>
+        <h1 class="shell-title">Home Dashboard <span class="shell-ver">v1.3.1 Web</span></h1>
         <div class="shell-sub" id="statusLine">gasleser Lokal-API: http://192.168.0.10/v1/data · Kachel antippen für Details, Zeitstempel, Login &amp; Rechnungen</div>
       </div>
     </div>
@@ -654,204 +654,8 @@
           { month: 12, reading: null, cons: 0, src: "Offen", updatedAt: "Initial" }
         ]
       },
-      cards: [
-        {
-          id: "gas",
-          cat: "energie",
-          pillClass: "pill-ok",
-          isGasSensor: true,
-          meterTab: "gas",
-          title: "gasleser Musterstadt (Gaszähler)",
-          badge: "Live · Lokal",
-          kpi: "15364.38 m³",
-          sub: "GAS_0000000000 · Zähler 00000000",
-          flow: "0.05 m³/h",
-          signal: "100 % (RSSI -43)",
-          pulseCount: "128 Impulse",
-          endpointLabel: "http://192.168.0.10/v1/data",
-          url: "http://192.168.0.10",
-          user: "Lokal im Heimnetz (192.168.0.10)",
-          pass: "",
-          inv: [{ n: "Lokaler Endpunkt /v1/data", v: "Signal 100 % (RSSI -43)" }],
-          history: ["Initialer gasleser-Stand erfasst"]
-        },
-        {
-          id: "strom-zaehler",
-          cat: "energie",
-          pillClass: "pill-info",
-          meterTab: "strom",
-          title: "Stromzähler (Verbrauch & Verlauf)",
-          badge: "Strom · kWh",
-          kpi: "13650 kWh",
-          sub: "Zähler 1XXX0000000000 · Nov: 420 kWh",
-          cost: "Abschlag laut Vertrag",
-          base: "17,75 €/Mon. (grüüün alt)",
-          price: "27,58 ct/kWh (grüüün alt)",
-          term: "Naturwerke ab 02.12.2026",
-          cancel: "grüüün bis 31.10.2026",
-          url: "https://kundenportal.naturwerke.de",
-          user: "name@example.com",
-          pass: "",
-          inv: [{ n: "Zählerstand November 2026", v: "13650 kWh (420 kWh/Mon.)" }],
-          history: ["Stromzähler-Kachel angelegt"]
-        },
-        {
-          id: "wasser-zaehler",
-          cat: "energie",
-          pillClass: "pill-info",
-          meterTab: "wasser",
-          title: "Wasserzähler (Verbrauch & Verlauf)",
-          badge: "Wasser · m³",
-          kpi: "960 m³",
-          sub: "Musterstraße 1, 12345 Musterstadt · Nov: 12 m³",
-          cost: "Laufend / Quartal",
-          base: "Grundgebühr Wasser/Entwässerung",
-          price: "m³-Tarif / Gemeinde Musterstadt",
-          term: "Laufend aktiv",
-          cancel: "Kommunal / Versorger",
-          url: "https://www.example.org",
-          user: "",
-          pass: "",
-          inv: [{ n: "Zählerstand November 2026", v: "960 m³ (12 m³/Mon.)" }],
-          history: ["Wasserzähler-Kachel angelegt"]
-        },
-        {
-          id: "nw",
-          cat: "energie",
-          pillClass: "pill-info",
-          title: "Naturwerke GmbH (Ökostrom)",
-          badge: "Ab 02.12.2026",
-          kpi: "Konto 000000000000",
-          sub: "Zähler 1XXX0000000000",
-          cost: "Laut Portal",
-          base: "Abschlag im Portal",
-          price: "Tarif ab 02.12.2026",
-          term: "Ab 02.12.2026",
-          cancel: "Vertragsgemäß",
-          url: "https://kundenportal.naturwerke.de",
-          user: "name@example.com",
-          pass: "",
-          inv: [{ n: "Lieferauftrag Musterstraße 1", v: "Ab 02.12.2026" }],
-          history: []
-        },
-        {
-          id: "eins",
-          cat: "energie",
-          pillClass: "pill-warn",
-          title: "eins energie in sachsen (Erdgas)",
-          badge: "Preisänderung 01.01.27",
-          kpi: "44,30 € Gutschrift",
-          sub: "Konto 00000000 · Zähler 00000000",
-          cost: "Abrechnung 06.11.2026",
-          base: "Preisinfo 26.11.2026",
-          price: "Änderung ab 01.01.2027",
-          term: "Laufend",
-          cancel: "01.01.2027",
-          url: "https://onlineservice.eins.de",
-          user: "00000000",
-          pass: "",
-          inv: [{ n: "Abrechnung 06.11.2026", v: "44,30 € Gutschrift" }, { n: "Preisinfo 26.11.2026", v: "Ab 01.01.2027" }],
-          history: []
-        },
-        {
-          id: "gruen",
-          cat: "energie",
-          pillClass: "pill-err",
-          title: "grüüün (Münch Energie)",
-          badge: "Beendet 31.10.2026",
-          kpi: "151,00 €/Mon. (alt)",
-          sub: "Vertrag M00000000000 · Kd.-Nr. 00000000000",
-          cost: "Beendet 31.10.2026",
-          base: "17,75 €/Mon. Grundpreis",
-          price: "27,58 ct/kWh",
-          term: "Bis 31.10.2026",
-          cancel: "Stand bis 30.11. melden",
-          url: "https://www.grueuuin.de",
-          user: "M00000000000",
-          pass: "",
-          inv: [{ n: "Endabrechnung / Stand", v: "Frist 30.11.2026" }],
-          history: []
-        },
-        {
-          id: "gemeinde-abgaben",
-          cat: "gemeinde",
-          pillClass: "pill-info",
-          title: "Gemeinde Musterstadt",
-          badge: "Quartalsweise",
-          kpi: "1.100,53 €/Jahr",
-          sub: "270,73 €/Quartal · Musterstraße 1",
-          cost: "270,73 €/Quartal",
-          base: "Grundbesitzabgaben",
-          price: "Kommunaler Bescheid",
-          term: "Laufend",
-          cancel: "Kommunal",
-          url: "https://www.example.org",
-          user: "",
-          pass: "",
-          inv: [{ n: "Grundbesitzabgaben 2026", v: "1.100,53 €/Jahr" }],
-          history: []
-        },
-        {
-          id: "dgf",
-          cat: "abos",
-          pillClass: "pill-ok",
-          title: "Deutsche Glasfaser",
-          badge: "Aktiv",
-          kpi: "35,75 €/Mon.",
-          sub: "Glasfaser · Musterstraße 1",
-          cost: "35,75 €/Monat",
-          base: "35,75 €/Monat",
-          price: "Pauschaltarif",
-          term: "Aktiv",
-          cancel: "Vertragsgemäß",
-          url: "https://kundencenter.deutsche-glasfaser.de",
-          user: "",
-          pass: "",
-          inv: [{ n: "Monatsrechnung", v: "35,75 €" }],
-          history: []
-        },
-        {
-          id: "yt",
-          cat: "abos",
-          pillClass: "pill-ok",
-          title: "YouTube Premium",
-          badge: "Aktiv",
-          kpi: "14,99 €/Mon.",
-          sub: "Monatsabo",
-          cost: "14,99 €/Monat",
-          base: "14,99 €/Monat",
-          price: "Monatsabo",
-          term: "Monatlich",
-          cancel: "Jederzeit",
-          url: "https://www.youtube.com/paid_memberships",
-          user: "name@example.com",
-          pass: "",
-          inv: [{ n: "Monatsbeitrag", v: "14,99 €" }],
-          history: []
-        },
-        {
-          id: "nf",
-          cat: "abos",
-          pillClass: "pill-warn",
-          title: "Netflix",
-          badge: "Bis 01.12.2026",
-          kpi: "Gekündigt",
-          sub: "Nutzbar bis 01.12.2026",
-          cost: "0,00 € ab 01.12.2026",
-          base: "Gekündigt",
-          price: "—",
-          term: "Bis 01.12.2026",
-          cancel: "Gekündigt",
-          url: "https://www.netflix.com/account",
-          user: "",
-          pass: "",
-          inv: [{ n: "Laufzeitende", v: "01.12.2026" }],
-          history: []
-        }
-      ],
-      amazon: [
-    { date: "01.01.2026", orderNo: "000-0000000-0000000", item: "Beispielbestellung (eigene Daten lokal eintragen)", sum: "0,00 €" }
-  ]
+      cards: [],
+      amazon: []
     };
 
     let st = JSON.parse(localStorage.getItem(KEY) || "null") || init;
@@ -949,7 +753,7 @@ function tileHtml(c){
         const lastW = [...st.meters.wasser].reverse().find(m => m.reading != null);
         const novW = st.meters.wasser[10] || {};
         if (lastW) wCard.kpi = Number(lastW.reading).toFixed(1) + " m³";
-        wCard.sub = `Musterstraße 1, Musterstadt · Nov: ${Number(novW.cons || 0)} m³`;
+        wCard.sub = `Nov: ${Number(novW.cons || 0)} m³`;
       }
     }
 
@@ -1139,7 +943,7 @@ function tileHtml(c){
       const ctxMap = {
         gas: `gasleser Zähler ${st.gas.meter} · ${st.gas.device_id}`,
         strom: "Stromzähler 1XXX0000000000 · Naturwerke / grüüün",
-        wasser: "Wasserzähler · Musterstraße 1, 12345 Musterstadt"
+        wasser: "Wasserzähler"
       };
       document.getElementById("meterContextLabel").textContent = ctxMap[t];
       loadCalcInputs();
@@ -1294,5 +1098,6 @@ function tileHtml(c){
 <script src="sync.js"></script>
 <script src="v13-seed.js"></script>
 <script src="v13.js"></script>
+<script src="statesync.js"></script>
 </body>
 </html>
