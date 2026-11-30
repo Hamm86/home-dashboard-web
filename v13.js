@@ -10,6 +10,8 @@ const V13 = (() => {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const eur = v => v == null ? '– €' : fmt(v);
   const n2 = v => Math.round(v * 100) / 100;
+  const deNum = v => { v = String(v).trim(); if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v)) v = v.replace(/\./g, ''); return parseFloat(v.replace(',', '.')); };
+  const dz = z => z == null || z === '' ? '–' : String(z).replace('.', ',');
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 
   // ---------- Farben (SAP Horizon, Quelle: SAP/theming-base-content sap_horizon) ----------
@@ -148,7 +150,7 @@ const V13 = (() => {
     else if (c.meter && c.kpi) h.push(['mute', 'Stand ' + esc(c.kpi)]);
     if (c.loan && c.loan.rest != null) h.push(['mute', 'Rest ' + eur(num(c.loan.rest))]);
     if (c.notice && !ended(c)) h.push(['mute', 'Kündigung ' + esc(c.notice)]);
-    if (c.badge && !c.meter) h.push(['mute', esc(c.badge)]);
+    if (c.badge && !c.meter && !(c.endedAt && /beendet|endet/i.test(c.badge))) h.push(['mute', esc(c.badge)]);
     if (c.monthlySrc) h.push(['mute', esc(c.monthlySrc)]);
     return h.map(([k, s]) => `<span class="v13-chip v13-${k}">${s}</span>`).join('');
   }
@@ -167,7 +169,7 @@ const V13 = (() => {
 <div class="tile-head"><div class="tile-title">${esc(c.title)}</div></div>
 <div class="tile-kpi tabular">${m == null ? '– €' : fmt(m)}<small> / Monat</small></div>
 ${m == null ? '<div class="v13-warnline">Betrag fehlt – Summe unvollständig</div>' : ended(c) ? `<div class="v13-subline">zuletzt ${eur(c.lastMonthly != null ? num(c.lastMonthly) : null)}</div>` : ''}
-${loan != null ? `<div class="v13-loan"><i style="width:${loan.toFixed(0)}%"></i></div><div class="v13-subline">${loan.toFixed(0)} % getilgt · ${esc(c.loan.zins || '–')} % · bis ${de(c.loan.ende)}</div>` : ''}
+${loan != null ? `<div class="v13-loan"><i style="width:${loan.toFixed(0)}%"></i></div><div class="v13-subline">${loan.toFixed(0)} % getilgt · ${esc(dz(c.loan.zins))} % · bis ${de(c.loan.ende)}</div>` : ''}
 <div class="v13-chips">${chips(c)}</div>
 ${c.sub && !c.meter ? `<div class="tile-sub">${esc(c.sub)}</div>` : ''}
 </div>
@@ -204,7 +206,7 @@ ${c.sub && !c.meter ? `<div class="tile-sub">${esc(c.sub)}</div>` : ''}
     const L = look(c), m = mon(c);
     const kv = [['€ / Monat', m == null ? '– €' : fmt(m)], ['Rhythmus', c.rhythm || '–'], ['Nächste Fälligkeit', c.nextDue ? de(c.nextDue) + ' · ' + eur(dueAmt(c)) + (confirmed(c) ? ' ✓' : '') : '–'],
       ['Zahlweg', c.payMethod || '–'], ['Laufzeit', c.laufzeit || c.term || '–'], ['Kündigungsfrist', c.notice || '–'], ['Quelle Betrag', c.monthlySrc || '–']];
-    if (c.loan) kv.push(['Restschuld', eur(num(c.loan.rest))], ['Zins', (c.loan.zins || '–') + ' %'], ['Ende', de(c.loan.ende)]);
+    if (c.loan) kv.push(['Restschuld', eur(num(c.loan.rest))], ['Zins', dz(c.loan.zins) + ' %'], ['Ende', de(c.loan.ende)]);
     if (c.premiumYear) kv.push(['Beitrag / Jahr', fmt(num(c.premiumYear))]);
     if (c.meterLast4) kv.push(['Zähler', '…' + esc(c.meterLast4)]);
     const subs = (c.subs || []).length ? `<h4>Aufschlüsselung</h4><div class="v13-subs">${c.subs.map(s => `<div class="v13-subt" style="--acc:${s.water ? SP.wasser.c : CATC.gemeinde.c}"><span>${esc(s.name)}</span><b>${fmt(num(s.year) / 12)}<small> / Monat</small></b><em>${fmt(num(s.year))} / Jahr${s.due ? ' · fällig ' + esc(s.due) : ''}</em></div>`).join('')}</div>
@@ -287,7 +289,7 @@ ${l.map(x => `<div class="v13-dr${hot(x.d) ? ' v13-hot' : ''}" onclick="V13.deta
       if (v && t === 'mail' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) bad('E-Mail ungültig');
       if (v && t === 'last4' && !/^\d{4}$/.test(v)) bad('Zähler: genau 4 Ziffern');
       if (v && t === 'date' && isNaN(pd(v))) bad('Datum ungültig');
-      vals[key] = v === '' ? null : (t === 'eur' || t === 'num') ? num(v) : v;
+      vals[key] = v === '' ? null : (t === 'eur' || t === 'num') ? deNum(v) : v;
     });
     const k2 = (document.getElementById('v13Cat') || {}).value || k;
     if (k2 === 'gemeinde' && vals.monthly == null && vals.yearAmount != null) vals.monthly = n2(vals.yearAmount / 12);
@@ -498,7 +500,7 @@ ${l.map(x => `<div class="v13-dr${hot(x.d) ? ' v13-hot' : ''}" onclick="V13.deta
 .v13-pill{border-left:3px solid var(--acc);background:#fff;border-radius:6px;padding:2px 8px;font-size:12px}.v13-pill em{font-style:normal;color:var(--horizon-muted);font-size:11px}
 .v13-note{font-size:11px;color:var(--horizon-muted)}.v13-empty{border:1px dashed var(--horizon-border);border-radius:12px;padding:20px;color:var(--horizon-muted);cursor:pointer;display:flex;gap:8px;align-items:center}
 .v13-detail{background:#fff;border:1px solid var(--horizon-border);border-top:3px solid var(--acc);border-radius:12px;padding:14px 16px;margin:12px 0}
-.v13-detail h3{margin:6px 0 10px;font-size:17px}.v13-detail h4{margin:14px 0 6px;font-size:13px;color:var(--horizon-muted);text-transform:uppercase;letter-spacing:.03em}
+.v13-detail .v13-band{display:inline-flex}.v13-detail h3{margin:6px 0 10px;font-size:17px}.v13-detail h4{margin:14px 0 6px;font-size:13px;color:var(--horizon-muted);text-transform:uppercase;letter-spacing:.03em}
 .v13-dh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.v13-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.v13-row a.fiori-btn{text-decoration:none;display:inline-flex;align-items:center}
 .v13-subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.v13-subt{border:1px solid var(--horizon-border);border-left:4px solid var(--acc);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:13px}
 .v13-subt b{font-size:15px}.v13-subt em{font-style:normal;font-size:11px;color:var(--horizon-muted)}
