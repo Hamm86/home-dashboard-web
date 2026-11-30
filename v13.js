@@ -176,6 +176,20 @@ ${c.sub && !c.meter ? `<div class="tile-sub">${esc(c.sub)}</div>` : ''}
 <div class="v13-foot"><button class="fiori-btn ghost" onclick="V13.detail('${c.id}')">Details</button><button class="fiori-btn ghost" onclick="V13.close('${c.id}')">Abschließen</button></div></div>`;
   }
 
+  // v1.4: Positionen (z. B. Gemeinde-Bescheid) als eigene Kacheln direkt unter der Summenkachel
+  function subTiles(c) {
+    if (cat === 'home' || c.closed || !(c.subs || []).length) return '';
+    return c.subs.map(s => {
+      const col = s.water ? SP.wasser.c : (CATC[c.cat] || SP.sonstige).c, y = num(s.year);
+      return `<div class="fiori-tile v13-tile v13-pos" style="--acc:${col};--acct:#fff" onclick="V13.detail('${c.id}')">
+<div class="v13-band">${ico(s.water ? SP.wasser.i : (CATC[c.cat] || SP.sonstige).i)}<span>${s.water ? 'Wasser' : 'Position'}</span></div>
+<div class="v13-body"><div class="tile-head"><div class="tile-title">${esc(s.name)}</div></div>
+<div class="tile-kpi tabular">${fmt(y / 12)}<small> / Monat</small></div>
+<div class="v13-subline">${fmt(y)} / Jahr${s.due ? ' · fällig ' + esc(s.due) : ''}</div>
+<div class="v13-subline">Teil von ${esc(c.title)}</div></div></div>`;
+    }).join('');
+  }
+
   // ---------- Zusammenfassung je Kategorie ----------
   function summary(k) {
     const s = catSum(k);
@@ -478,7 +492,7 @@ ${l.map(x => `<div class="v13-dr${hot(x.d) ? ' v13-hot' : ''}" onclick="V13.deta
 
   // ---------- Einhängen ----------
   function hook() {
-    window.tileHtml = tileHtml = function (c) { return tile(c); };
+    window.tileHtml = tileHtml = function (c) { return tile(c) + subTiles(c); };
     window.renderThermo = renderThermo = thermo;
     const orig = renderCards;
     window.renderCards = renderCards = function () { roll(); const r = orig.apply(this, arguments); decorate(); return r; };
@@ -494,6 +508,7 @@ ${l.map(x => `<div class="v13-dr${hot(x.d) ? ' v13-hot' : ''}" onclick="V13.deta
 .v13-warnline{font-size:12px;color:var(--horizon-warn-fg);margin:2px 0}.v13-subline{font-size:12px;color:var(--horizon-muted);margin:4px 0}
 .v13-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px;border-top:1px solid var(--horizon-border);margin-top:auto}
 .v13-foot .fiori-btn{width:100%;height:36px;padding:0 8px}.fiori-btn.ghost{background:#fff;color:var(--horizon-brand)}
+.v13-pos{cursor:pointer}.v13-pos .tile-kpi{font-size:22px}
 .v13-sel{box-shadow:0 0 0 2px var(--acc)}.v13-loan{height:6px;background:#eef1f4;border-radius:3px;margin:6px 0 2px}.v13-loan i{display:block;height:6px;border-radius:3px;background:var(--acc)}
 .v13-plus{margin-left:auto;width:32px;height:32px;border-radius:8px;border:1px solid var(--horizon-border);background:#fff;color:var(--horizon-brand);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .section-bar{gap:8px}.v13-sum{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 10px;font-size:13px}.v13-sum b{font-size:16px;margin-right:6px}
