@@ -2,7 +2,7 @@
    "+" je Kategorie, Versicherungen, Darlehen & Kredite, Demnächst fällig, lokale Benachrichtigungen.
    Hängt sich an die globalen Funktionen aus index.html (st, cat, save, renderCards, tileHtml, renderThermo). */
 const V13 = (() => {
-  const VER = '1.3.1';
+  const VER = '1.4';
   const today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
   const iso = d => { const z = new Date(d); z.setMinutes(z.getMinutes() - z.getTimezoneOffset()); return z.toISOString().slice(0, 10); };
   const pd = s => s ? new Date(s + 'T00:00:00') : null;
